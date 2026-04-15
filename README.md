@@ -31,3 +31,10 @@ Open the local Vite URL (usually `http://localhost:5173`).
 - Booking button creates `Booking + Payment` (`createBooking`)
 - Availability is decremented in memory after booking
 - No backend/database yet; safe static test data only
+
+## GitHub Pages
+
+- Build output is configured for a relative base path in `vite.config.ts`
+- Deploys run from `.github/workflows/deploy.yml`
+- GitHub repo setting still needed: `Settings -> Pages -> Source -> GitHub Actions`
+- Workflow triggers on pushes to `production`
