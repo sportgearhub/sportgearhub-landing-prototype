@@ -3,73 +3,73 @@ import type { CatalogTaxonomyActivity } from '../types/catalogTaxonomy';
 export const activityTaxonomy: CatalogTaxonomyActivity[] = [
   {
     activityId: 'cycling',
-    name: 'Bike',
+    name: 'Велосипеды',
     filters: [
       {
         key: 'equipment_type',
-        label: 'Bike Type',
+        label: 'Тип велосипеда',
         type: 'multi_select',
         values: ['mountain', 'road', 'city', 'e-bike'],
       },
       {
         key: 'frame_size',
-        label: 'Frame Size',
+        label: 'Размер рамы',
         type: 'single_select',
         values: ['XS', 'S', 'M', 'L', 'XL'],
       },
       {
         key: 'rider_level',
-        label: 'Experience Level',
+        label: 'Уровень подготовки',
         type: 'single_select',
         values: ['beginner', 'intermediate', 'pro'],
       },
       {
         key: 'wheel_size',
-        label: 'Wheel Size',
+        label: 'Размер колёс',
         type: 'multi_select',
         values: ['26', '27.5', '29'],
       },
       {
         key: 'features',
-        label: 'Included Gear',
+        label: 'В комплекте',
         type: 'multi_select',
         values: ['helmet_included', 'lock_included', 'lights_included', 'basket_included'],
       },
       {
         key: 'price',
-        label: 'Price',
+        label: 'Цена',
         type: 'range',
         unit: 'currency',
       },
     ],
     groups: [
       {
-        name: 'Main Equipment',
+        name: 'Основное снаряжение',
         types: [
           {
             id: 'mountain-bikes',
-            name: 'Mountain Bike',
+            name: 'Горный велосипед',
             canonicalExamples: ['Mountain Bike M', 'Mountain Bike L', 'Mountain Bike XL'],
             subcategoryIds: ['mountain-bikes'],
             filterFields: ['size', 'capacity'],
           },
           {
             id: 'road-bikes',
-            name: 'Road Bike',
+            name: 'Шоссейный велосипед',
             canonicalExamples: ['Road Bike M', 'Road Bike L', 'Road Bike Pro'],
             subcategoryIds: ['road-bikes'],
             filterFields: ['size', 'capacity'],
           },
           {
             id: 'city-bikes',
-            name: 'City Bike',
+            name: 'Городской велосипед',
             canonicalExamples: ['City Bike M', 'City Bike L'],
             subcategoryIds: ['city-bikes'],
             filterFields: ['size', 'capacity'],
           },
           {
             id: 'ebikes',
-            name: 'E-Bike',
+            name: 'Электровелосипед',
             canonicalExamples: ['E-Bike M', 'E-Bike L'],
             subcategoryIds: ['ebikes'],
             filterFields: ['size', 'capacity'],
@@ -77,18 +77,18 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Safety Gear',
+        name: 'Защитное снаряжение',
         types: [
           {
             id: 'helmets',
-            name: 'Helmet',
+            name: 'Шлем',
             canonicalExamples: ['Helmet Adult S', 'Helmet Adult M', 'Helmet Adult L', 'Helmet Kids'],
             subcategoryIds: ['helmets'],
             filterFields: ['size'],
           },
           {
             id: 'protection-gear',
-            name: 'Protection Gear',
+            name: 'Защита',
             canonicalExamples: ['Protection Set Adult', 'Knee Pads', 'Elbow Pads'],
             subcategoryIds: ['protection-gear'],
             filterFields: ['size'],
@@ -96,29 +96,29 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Accessories',
+        name: 'Аксессуары',
         types: [
           {
             id: 'locks',
-            name: 'Lock',
+            name: 'Замок',
             canonicalExamples: ['Bike Lock Standard', 'Bike Lock Heavy Duty'],
             subcategoryIds: ['locks'],
           },
           {
             id: 'pumps',
-            name: 'Pump',
+            name: 'Насос',
             canonicalExamples: ['Bike Pump Hand', 'Bike Pump Floor'],
             subcategoryIds: ['pumps'],
           },
           {
             id: 'phone-holders',
-            name: 'Phone Holder',
+            name: 'Держатель телефона',
             canonicalExamples: ['Phone Holder Standard', 'Phone Holder Waterproof'],
             subcategoryIds: ['phone-holders'],
           },
           {
             id: 'child-seats',
-            name: 'Child Seat',
+            name: 'Детское сиденье',
             canonicalExamples: ['Child Seat Rear', 'Child Seat Front'],
             subcategoryIds: ['child-seats'],
             filterFields: ['size'],
@@ -129,52 +129,52 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
   },
   {
     activityId: 'water-activities',
-    name: 'SUP',
+    name: 'SUP / Водные активности',
     filters: [
       {
         key: 'board_type',
-        label: 'Board Type',
+        label: 'Тип доски',
         type: 'multi_select',
         values: ['all_round', 'touring', 'racing', 'beginner'],
       },
       {
         key: 'length_range',
-        label: 'Length',
+        label: 'Длина',
         type: 'multi_select',
         values: ['<300cm', '300-330cm', '330+cm'],
       },
       {
         key: 'capacity',
-        label: 'Capacity',
+        label: 'Вместимость',
         type: 'multi_select',
         values: ['1_person', '2_person', 'group'],
       },
       {
         key: 'stability',
-        label: 'Stability Level',
+        label: 'Уровень устойчивости',
         type: 'single_select',
         values: ['stable', 'medium', 'fast'],
       },
       {
         key: 'included_gear',
-        label: 'Included Gear',
+        label: 'В комплекте',
         type: 'multi_select',
         values: ['paddle_included', 'life_vest_included', 'pump_included', 'leash_included'],
       },
       {
         key: 'price',
-        label: 'Price',
+        label: 'Цена',
         type: 'range',
         unit: 'currency',
       },
     ],
     groups: [
       {
-        name: 'Main Equipment',
+        name: 'Основное снаряжение',
         types: [
           {
             id: 'paddleboards',
-            name: 'SUP Board',
+            name: 'SUP-доска',
             canonicalExamples: ['SUP Board 10\'6"', 'SUP Board 11\'6"', 'SUP Board Tandem'],
             subcategoryIds: ['paddleboards'],
             filterFields: ['length', 'capacity'],
@@ -182,49 +182,49 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Safety Gear',
+        name: 'Защитное снаряжение',
         types: [
           {
             id: 'life-jackets',
-            name: 'Life Jacket',
+            name: 'Спасательный жилет',
             canonicalExamples: ['Life Jacket Adult S/M', 'Life Jacket Adult L/XL', 'Life Jacket Kids'],
             subcategoryIds: ['life-jackets'],
             filterFields: ['size'],
           },
           {
             id: 'wetsuits',
-            name: 'Wetsuit',
+            name: 'Гидрокостюм',
             canonicalExamples: ['Wetsuit Shorty 3mm', 'Wetsuit Full 5mm', 'Thermal Wetsuit 7mm'],
             subcategoryIds: ['wetsuits'],
             filterFields: ['size'],
           },
           {
             id: 'leashes',
-            name: 'Leash',
+            name: 'Лиш',
             canonicalExamples: ['SUP Leash Standard', 'SUP Leash Coiled'],
             subcategoryIds: ['leashes'],
           },
         ],
       },
       {
-        name: 'Accessories',
+        name: 'Аксессуары',
         types: [
           {
             id: 'paddles',
-            name: 'Paddle',
+            name: 'Весло',
             canonicalExamples: ['SUP Paddle Standard', 'SUP Paddle Adjustable'],
             subcategoryIds: ['paddles'],
             filterFields: ['length'],
           },
           {
             id: 'dry-bags',
-            name: 'Dry Bag',
+            name: 'Гермомешок',
             canonicalExamples: ['Dry Bag 10L', 'Dry Bag 20L', 'Dry Bag 40L'],
             subcategoryIds: ['dry-bags'],
           },
           {
             id: 'pumps',
-            name: 'Pump',
+            name: 'Насос',
             canonicalExamples: ['SUP Pump Manual', 'SUP Pump Electric'],
             subcategoryIds: ['pumps'],
           },
@@ -234,58 +234,58 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
   },
   {
     activityId: 'mountain-activities',
-    name: 'Ski',
+    name: 'Лыжи / Сноуборд',
     filters: [
       {
         key: 'ski_type',
-        label: 'Ski Type',
+        label: 'Тип лыж',
         type: 'multi_select',
         values: ['alpine', 'freestyle', 'touring', 'cross_country'],
       },
       {
         key: 'skill_level',
-        label: 'Skill Level',
+        label: 'Уровень',
         type: 'single_select',
         values: ['beginner', 'intermediate', 'advanced', 'pro'],
       },
       {
         key: 'ski_length',
-        label: 'Ski Length',
+        label: 'Длина лыж',
         type: 'multi_select',
         values: ['<150cm', '150-170cm', '170-190cm', '190+cm'],
       },
       {
         key: 'boot_included',
-        label: 'Boots Included',
+        label: 'Ботинки включены',
         type: 'boolean',
       },
       {
         key: 'gear_package',
-        label: 'Package Type',
+        label: 'Комплектация',
         type: 'multi_select',
         values: ['ski_only', 'ski_boots', 'full_set'],
       },
       {
         key: 'price',
-        label: 'Price',
+        label: 'Цена',
         type: 'range',
         unit: 'currency',
       },
     ],
     groups: [
       {
-        name: 'Main Equipment',
+        name: 'Основное снаряжение',
         types: [
           {
             id: 'skis',
-            name: 'Ski',
+            name: 'Лыжи',
             canonicalExamples: ['Carving Ski Set', 'All-Mountain Ski Set'],
             subcategoryIds: ['skis'],
             filterFields: ['size', 'capacity'],
           },
           {
             id: 'snowboards',
-            name: 'Snowboard',
+            name: 'Сноуборд',
             canonicalExamples: ['All-Mountain Snowboard', 'Park Snowboard 155cm'],
             subcategoryIds: ['snowboards'],
             filterFields: ['size', 'capacity'],
@@ -293,11 +293,11 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Safety Gear',
+        name: 'Защитное снаряжение',
         types: [
           {
             id: 'helmets',
-            name: 'Helmet',
+            name: 'Шлем',
             canonicalExamples: ['Helmet Adult S', 'Helmet Adult M', 'Kids Helmet'],
             subcategoryIds: ['helmets'],
             filterFields: ['size'],
@@ -305,17 +305,17 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Accessories',
+        name: 'Аксессуары',
         types: [
           {
             id: 'boot-bags',
-            name: 'Boot Bag',
+            name: 'Сумка для ботинок',
             canonicalExamples: ['Boot Bag Standard'],
             subcategoryIds: ['boot-bags'],
           },
           {
             id: 'wax-kits',
-            name: 'Wax Kit',
+            name: 'Набор для смазки',
             canonicalExamples: ['Wax Kit Pro'],
             subcategoryIds: ['boot-bags'],
           },
@@ -325,21 +325,21 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
   },
   {
     activityId: 'camping',
-    name: 'Camping',
+    name: 'Кемпинг',
     groups: [
       {
-        name: 'Main Equipment',
+        name: 'Основное снаряжение',
         types: [
           {
             id: 'tents',
-            name: 'Tent',
+            name: 'Палатка',
             canonicalExamples: ['2-Person Dome Tent', '4-Person Family Tent'],
             subcategoryIds: ['tents'],
             filterFields: ['capacity', 'size'],
           },
           {
             id: 'sleeping-bags',
-            name: 'Sleeping Bag',
+            name: 'Спальный мешок',
             canonicalExamples: ['Sleeping Bag -10C', 'Sleeping Bag 0C Comfort'],
             subcategoryIds: ['sleeping-bags'],
             filterFields: ['size', 'capacity'],
@@ -347,17 +347,17 @@ export const activityTaxonomy: CatalogTaxonomyActivity[] = [
         ],
       },
       {
-        name: 'Accessories',
+        name: 'Аксессуары',
         types: [
           {
             id: 'ground-sheets',
-            name: 'Ground Sheet',
+            name: 'Подстилка',
             canonicalExamples: ['Ground Sheet Small'],
             subcategoryIds: ['ground-sheets'],
           },
           {
             id: 'camp-pillow',
-            name: 'Camp Pillow',
+            name: 'Походная подушка',
             canonicalExamples: ['Inflatable Camp Pillow'],
             subcategoryIds: ['ground-sheets'],
           },

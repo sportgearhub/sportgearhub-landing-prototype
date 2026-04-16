@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Bike, Clock3, Compass, Mountain, Search, Tent, Waves, X, type LucideIcon } from 'lucide-react';
 import { catalogTaxonomy, getCurrentCatalogSeasonId } from '../data/catalog';
 import { navigate } from '../router';
+import { formatRuDate, formatRuWeekday, translateActivityName, translateCity } from '../lib/i18n';
 
 export type SearchIntentBarProps = {
   defaultCity?: string;
@@ -25,13 +26,13 @@ type WhenMode = 'days' | 'hours';
 const cityOptions = ['Berlin', 'Hamburg', 'Munich', 'Cologne', 'Stuttgart', 'Frankfurt'];
 const activityOptions = catalogTaxonomy.map((activity) => ({
   value: activity.activityId,
-  label: activity.name,
+  label: translateActivityName(activity.activityId),
 }));
 const guestOptions = [
-  { value: '1', label: '1 person' },
-  { value: '2', label: '2 people' },
-  { value: '3-4', label: '3-4 people' },
-  { value: '5+', label: '5+ people' },
+  { value: '1', label: '1 человек' },
+  { value: '2', label: '2 человека' },
+  { value: '3-4', label: '3-4 человека' },
+  { value: '5+', label: '5+ человек' },
 ];
 const hourOptions = Array.from({ length: 15 }, (_, index) => 8 + index);
 const activityIconMap: Record<string, LucideIcon> = {
@@ -76,8 +77,8 @@ function todayIso(offsetDays = 0) {
 
 function formatDateLabel(value: string) {
   const date = parseIso(value);
-  if (!date) return 'Add dates';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date);
+  if (!date) return 'Добавьте даты';
+  return formatRuDate(value);
 }
 
 function formatHour(value: number) {
@@ -87,7 +88,7 @@ function formatHour(value: number) {
 }
 
 function formatHourRangeLabel(start: number | null, end: number | null) {
-  if (start === null) return 'Any time';
+  if (start === null) return 'В любое время';
   if (end === null) return formatHour(start);
   return `${formatHour(start)} - ${formatHour(end)}`;
 }
@@ -125,11 +126,11 @@ function activityIcon(value: string) {
 }
 
 function guestLabel(value: string) {
-  return guestOptions.find((option) => option.value === value)?.label ?? `${value} people`;
+  return guestOptions.find((option) => option.value === value)?.label ?? `${value} человек`;
 }
 
 function formatDateRange(start: string, end: string) {
-  if (!start) return 'Add dates';
+  if (!start) return 'Добавьте даты';
   if (!end || end === start) return formatDateLabel(start);
   return `${formatDateLabel(start)} - ${formatDateLabel(end)}`;
 }
@@ -140,8 +141,8 @@ function dayRange(baseDate: string, count: number) {
     const date = parseIso(value) ?? new Date();
     return {
       value,
-      label: new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date),
-      sublabel: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date),
+      label: formatRuWeekday(value),
+      sublabel: formatRuDate(value),
     };
   });
 }
@@ -246,7 +247,7 @@ export default function SearchIntentBar({
         onClick={submit}
         className={`w-full rounded-full border border-slate-200 bg-white px-4 py-2.5 text-left shadow-sm ${className}`}
       >
-        <span className="text-sm font-semibold text-slate-900">Open catalog with current filters</span>
+        <span className="text-sm font-semibold text-slate-900">Открыть каталог с текущими фильтрами</span>
       </button>
     );
   }
@@ -407,7 +408,7 @@ export default function SearchIntentBar({
               }}
               className={`relative ${isDesktopExpanded ? '' : 'sm:after:absolute sm:after:right-0 sm:after:top-2 sm:after:h-[60%] sm:after:w-px sm:after:bg-slate-200/80'}`}
             >
-              <FieldButton field="activity" label="Activity" value={activityLabel(activity)} />
+              <FieldButton field="activity" label="Активность" value={activityLabel(activity)} />
             </div>
             <div
               ref={(node) => {
@@ -415,7 +416,7 @@ export default function SearchIntentBar({
               }}
               className={`relative ${isDesktopExpanded ? '' : 'sm:after:absolute sm:after:right-0 sm:after:top-2 sm:after:h-[60%] sm:after:w-px sm:after:bg-slate-200/80'}`}
             >
-              <FieldButton field="where" label="Where" value={titleCase(city.toLowerCase())} />
+              <FieldButton field="where" label="Город" value={translateCity(titleCase(city.toLowerCase()))} />
             </div>
             <div
               ref={(node) => {
@@ -423,7 +424,7 @@ export default function SearchIntentBar({
               }}
               className={`relative ${isDesktopExpanded ? '' : 'sm:after:absolute sm:after:right-0 sm:after:top-2 sm:after:h-[60%] sm:after:w-px sm:after:bg-slate-200/80'}`}
             >
-              <FieldButton field="when" label="When" value={whenSummary} />
+              <FieldButton field="when" label="Когда" value={whenSummary} />
             </div>
             <div
               ref={(node) => {
@@ -431,13 +432,13 @@ export default function SearchIntentBar({
               }}
               className={`relative pr-10 ${isDesktopExpanded ? '' : 'sm:after:absolute sm:after:right-0 sm:after:top-2 sm:after:h-[60%] sm:after:w-px sm:after:bg-slate-200/80'}`}
             >
-              <FieldButton field="who" label="Who" value={guestLabel(guests)} />
+              <FieldButton field="who" label="Кто" value={guestLabel(guests)} />
               {isDesktopExpanded && (
                 <button
                   type="button"
                   onClick={submit}
                   className="absolute right-[6px] top-1/2 z-20 h-8 w-8 -translate-y-1/2 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:from-blue-700 hover:to-cyan-600"
-                  aria-label="Search"
+                  aria-label="Поиск"
                 >
                   <Search size={14} className="mx-auto" />
                 </button>
@@ -449,7 +450,7 @@ export default function SearchIntentBar({
               type="button"
               onClick={submit}
               className="absolute right-[6px] top-1/2 z-20 h-7 w-7 -translate-y-1/2 rounded-full bg-slate-900 text-white shadow-md shadow-blue-200 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              aria-label="Search"
+              aria-label="Поиск"
             >
               <Search size={14} className="mx-auto" />
             </button>
@@ -459,7 +460,7 @@ export default function SearchIntentBar({
         {createPortal(
           <button
             type="button"
-            aria-label="Close search editor"
+            aria-label="Закрыть редактор поиска"
             onClick={() => setActiveField(null)}
             className={`fixed inset-x-0 bottom-0 z-40 hidden bg-black/35 backdrop-blur-[1px] transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:block ${showEditor ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
             style={{ top: `${backdropTop}px` }}
@@ -472,7 +473,7 @@ export default function SearchIntentBar({
         }`}>
             <div className="overflow-hidden rounded-[30px] border border-slate-200 bg-white shadow-2xl shadow-slate-200/70">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Search Builder</span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Конструктор поиска</span>
                 <button
                   type="button"
                   onClick={() => setActiveField(null)}
@@ -515,7 +516,7 @@ export default function SearchIntentBar({
                       setCityQuery(event.target.value);
                       setCity(event.target.value);
                     }}
-                    placeholder="Search city"
+                    placeholder="Поиск города"
                     className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base outline-none focus:border-blue-300"
                   />
                   <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -553,7 +554,7 @@ export default function SearchIntentBar({
                         }}
                         className={`rounded-full px-4 py-1.5 text-xs font-semibold ${whenMode === 'days' ? 'bg-slate-900 text-white' : 'text-slate-600'}`}
                       >
-                        By days
+                        По дням
                       </button>
                       <button
                         type="button"
@@ -563,15 +564,15 @@ export default function SearchIntentBar({
                         }}
                         className={`rounded-full px-4 py-1.5 text-xs font-semibold ${whenMode === 'hours' ? 'bg-slate-900 text-white' : 'text-slate-600'}`}
                       >
-                        By hours
+                        По часам
                       </button>
                     </div>
 
                     <div className="mt-3 grid gap-2">
                       {[
-                        { label: 'Today', value: todayIso() },
-                        { label: 'Tomorrow', value: todayIso(1) },
-                        { label: 'In 3 days', value: todayIso(3) },
+                        { label: 'Сегодня', value: todayIso() },
+                        { label: 'Завтра', value: todayIso(1) },
+                        { label: 'Через 3 дня', value: todayIso(3) },
                       ].map((option) => (
                         <button
                           key={option.label}
@@ -615,7 +616,7 @@ export default function SearchIntentBar({
                     <div>
                       <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-500">
                         <Clock3 size={14} />
-                        Choose hour range
+                        Выберите диапазон часов
                       </div>
                       <div className="grid grid-cols-4 gap-2">
                         {hourOptions.map((hour) => {
@@ -660,3 +661,5 @@ export default function SearchIntentBar({
     </div>
   );
 }
+
+

@@ -9,7 +9,7 @@ type MobileStickyFooterProps = {
 
 export default function MobileStickyFooter({
   onExplore = () => navigate(''),
-  exploreLabel = 'Explore',
+  exploreLabel = 'Открыть',
 }: MobileStickyFooterProps) {
   const [visible, setVisible] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
@@ -75,7 +75,7 @@ export default function MobileStickyFooter({
           className="flex flex-1 flex-col items-center justify-center gap-0.5 rounded-[22px] px-3 py-1.5 text-slate-700 transition-colors hover:bg-slate-950/5"
         >
           <LogIn size={22} className="text-slate-600" />
-          <span className="text-[10px] font-medium">Log in</span>
+          <span className="text-[10px] font-medium">Вход</span>
         </button>
       </div>
     </div>

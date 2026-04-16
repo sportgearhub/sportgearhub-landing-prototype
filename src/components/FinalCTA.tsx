@@ -9,20 +9,20 @@ export default function FinalCTA() {
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-orange-500 rounded-full blur-3xl" />
       </div>
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="inline-block text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Ready to go?</span>
+        <span className="inline-block text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Готовы начать?</span>
         <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-4">
-          Your next adventure <br />
-          <span className="text-orange-400">starts here</span>
+          Ваше следующее приключение <br />
+          <span className="text-orange-400">начинается здесь</span>
         </h2>
         <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
-          Browse 1,000+ items available near you. Book in under 3 minutes.
+          Выбирайте из 1000+ позиций рядом с вами. Бронирование занимает меньше 3 минут.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button
             onClick={() => navigate('summer')}
             className="flex items-center gap-2 px-8 py-4 bg-orange-500 text-white font-bold text-base rounded-xl hover:bg-orange-600 active:scale-95 transition-all shadow-lg shadow-orange-500/30"
           >
-            Start browsing gear
+            Начать выбор
             <ArrowRight size={18} />
           </button>
           <button
@@ -30,7 +30,7 @@ export default function FinalCTA() {
             className="flex items-center gap-2 px-8 py-4 bg-white/10 text-white font-semibold text-base rounded-xl hover:bg-white/20 transition-all border border-white/20 backdrop-blur-sm"
           >
             <MapPin size={16} />
-            Find equipment near you
+            Найти инвентарь рядом
           </button>
         </div>
       </div>

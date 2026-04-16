@@ -5,6 +5,7 @@ import { navigate } from '../router';
 import { catalogTaxonomy } from '../data/catalog';
 import SearchIntentBar from './SearchIntentBar';
 import CatalogSearchBar, { type CatalogSearchBarProps, type CatalogSearchState } from './CatalogSearchBar';
+import { formatRuDate, translateActivityName, translateCity } from '../lib/i18n';
 
 type NavbarProps = {
   catalogSearchProps?: CatalogSearchBarProps;
@@ -23,14 +24,12 @@ function titleCase(value: string) {
 
 function formatMobileDate(value?: string) {
   if (!value) return '';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date);
+  return formatRuDate(value);
 }
 
 function activityLabel(value?: string) {
   if (!value) return '';
-  return catalogTaxonomy.find((activity) => activity.activityId === value)?.name ?? value;
+  return translateActivityName(catalogTaxonomy.find((activity) => activity.activityId === value)?.activityId ?? value);
 }
 
 function buildCatalogUrl(state: CatalogSearchState, season?: string) {
@@ -44,9 +43,9 @@ function buildCatalogUrl(state: CatalogSearchState, season?: string) {
 }
 
 const offerTypeTabs = [
-  { id: 'rental' as const, label: 'Rentals', icon: Bike },
-  { id: 'experience' as const, label: 'Experiences', icon: Sparkles },
-  { id: 'service' as const, label: 'Services', icon: Wrench },
+  { id: 'rental' as const, label: 'Аренда', icon: Bike },
+  { id: 'experience' as const, label: 'Активности', icon: Sparkles },
+  { id: 'service' as const, label: 'Услуги', icon: Wrench },
 ];
 
 export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetToken = 0, offerType = 'rental' }: NavbarProps) {
@@ -60,11 +59,11 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
     date: catalogSearchProps?.defaultDate ?? '',
     people: catalogSearchProps?.defaultPeople ?? '2',
   });
-  const mobileCity = titleCase(mobileSearchState.city.toLowerCase());
+  const mobileCity = translateCity(titleCase(mobileSearchState.city.toLowerCase()));
   const mobileDate = formatMobileDate(mobileSearchState.date);
   const mobileActivity = activityLabel(mobileSearchState.activity);
   const mobileGuests = mobileSearchState.people;
-  const mobileSummary = [mobileActivity, mobileCity, mobileDate, mobileGuests ? `${mobileGuests} people` : '']
+  const mobileSummary = [mobileActivity, mobileCity, mobileDate, mobileGuests ? `${mobileGuests} чел.` : '']
     .filter(Boolean)
     .join(' · ');
   const showMobileSearchButton = mobileSummary.trim().length === 0;
@@ -178,7 +177,7 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
                 {showMobileSearchButton ? (
                   <>
                     <Search size={16} className="text-slate-900" />
-                    <span className="text-sm font-semibold text-slate-900">Search</span>
+                    <span className="text-sm font-semibold text-slate-900">Поиск</span>
                   </>
                 ) : (
                   <div className="min-w-0">
@@ -198,10 +197,10 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
                   onOpenFilters();
                 }}
                 className="pointer-events-auto absolute right-0 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-slate-100 hover:text-slate-900 hover:shadow-md"
-                aria-label="Open filters"
+                aria-label="Открыть фильтры"
               >
                 <SlidersHorizontal size={14} className="text-slate-700" />
-                Filters
+                Фильтры
               </button>
             )}
           </div>
@@ -214,7 +213,7 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
                 className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-slate-100 hover:text-slate-900 hover:shadow-md lg:inline-flex"
               >
                 <SlidersHorizontal size={14} />
-                Filters
+                Фильтры
               </button>
             )}
           </div>
@@ -275,7 +274,7 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:bg-slate-100 hover:text-slate-900 hover:shadow-md"
                 >
                   <SlidersHorizontal size={14} />
-                  Filters
+                  Фильтры
                 </button>
               )}
             </div>
@@ -328,15 +327,15 @@ export default function Navbar({ catalogSearchProps, onOpenFilters, searchResetT
         createPortal(
           <div className="fixed inset-0 z-[80] lg:hidden">
             <button
-              aria-label="Close catalog menu"
+              aria-label="Закрыть каталог"
               onClick={closeMobileSheet}
               className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm"
             />
             <div className="absolute inset-0 flex flex-col bg-white">
               <div className={`flex items-center justify-between border-b border-slate-100 px-4 py-4 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${mobileSheetVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Catalog actions</p>
-                  <h3 className="mt-1 text-base font-bold text-slate-950">Search and filters</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Действия каталога</p>
+                  <h3 className="mt-1 text-base font-bold text-slate-950">Поиск и фильтры</h3>
                 </div>
                 <button
                   onClick={closeMobileSheet}

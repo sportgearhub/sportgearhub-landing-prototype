@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, ChevronRight, MapPin, Minus, Plus, Search, Users, X } from 'lucide-react';
 import { catalogTaxonomy, getCurrentCatalogSeasonId } from '../data/catalog';
+import { formatRuDate, formatRuWeekday, translateActivityName, translateCity } from '../lib/i18n';
 
 export type CatalogSearchBarProps = {
   defaultCity?: string;
@@ -31,7 +32,7 @@ export type CatalogSearchState = {
 const cityOptions = ['Berlin', 'Hamburg', 'Munich', 'Cologne', 'Stuttgart', 'Frankfurt'];
 const activityOptions = catalogTaxonomy.map((activity) => ({
   value: activity.activityId,
-  label: activity.name,
+  label: translateActivityName(activity.activityId),
 }));
 
 function parseIso(value: string) {
@@ -61,8 +62,8 @@ function todayIso(offset = 0) {
 
 function formatDateLabel(value: string) {
   const date = parseIso(value);
-  if (!date) return 'Add date';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date);
+  if (!date) return 'Добавьте дату';
+  return formatRuDate(value);
 }
 
 function titleCase(value: string) {
@@ -80,11 +81,10 @@ function activityLabel(value: string) {
 function dayRange(baseDate: string, count: number) {
   return Array.from({ length: count }, (_, index) => {
     const value = addDaysIso(baseDate, index);
-    const date = parseIso(value) ?? new Date();
     return {
       value,
-      weekday: new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(date),
-      label: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(date),
+      weekday: formatRuWeekday(value),
+      label: formatRuDate(value),
     };
   });
 }
@@ -105,10 +105,10 @@ function peopleFromGuests(total: number) {
 }
 
 function fieldTitle(field: FieldKey) {
-  if (field === 'activity') return 'Activity';
-  if (field === 'where') return 'Where';
-  if (field === 'when') return 'When';
-  if (field === 'who') return 'Who';
+  if (field === 'activity') return 'Активность';
+  if (field === 'where') return 'Город';
+  if (field === 'when') return 'Когда';
+  if (field === 'who') return 'Кто';
   return '';
 }
 
@@ -131,8 +131,8 @@ export default function CatalogSearchBar({
   const seasonAwareDefaultActivity = defaultActivity ?? (defaultSeason === 'winter' ? 'mountain-activities' : 'camping');
   const [internalActiveField, setInternalActiveField] = useState<FieldKey>(null);
   const [activity, setActivity] = useState(seasonAwareDefaultActivity);
-  const [city, setCity] = useState(titleCase(defaultCity.toLowerCase()));
-  const [cityQuery, setCityQuery] = useState(titleCase(defaultCity.toLowerCase()));
+  const [city, setCity] = useState(translateCity(titleCase(defaultCity.toLowerCase())));
+  const [cityQuery, setCityQuery] = useState(translateCity(titleCase(defaultCity.toLowerCase())));
   const [date, setDate] = useState(defaultDate);
   const [adults, setAdults] = useState(Math.max(1, guestsFromPeople(defaultPeople)));
   const [kids, setKids] = useState(0);
@@ -148,7 +148,7 @@ export default function CatalogSearchBar({
       return;
     }
     setActivity(seasonAwareDefaultActivity);
-    const normalizedCity = titleCase(defaultCity.toLowerCase());
+    const normalizedCity = translateCity(titleCase(defaultCity.toLowerCase()));
     setCity(normalizedCity);
     setCityQuery(normalizedCity);
     setDate(defaultDate);
@@ -158,7 +158,7 @@ export default function CatalogSearchBar({
 
   useEffect(() => {
     setActivity(seasonAwareDefaultActivity);
-    const normalizedCity = titleCase(defaultCity.toLowerCase());
+    const normalizedCity = translateCity(titleCase(defaultCity.toLowerCase()));
     setCity(normalizedCity);
     setCityQuery(normalizedCity);
     setDate(defaultDate);
@@ -233,8 +233,8 @@ export default function CatalogSearchBar({
   const days = useMemo(() => dayRange(todayIso(), 21), []);
   const filteredCities = useMemo(() => {
     const query = cityQuery.trim().toLowerCase();
-    if (!query) return cityOptions;
-    return cityOptions.filter((option) => option.toLowerCase().includes(query));
+  if (!query) return cityOptions.map((option) => translateCity(option));
+  return cityOptions.map((option) => translateCity(option)).filter((option) => option.toLowerCase().includes(query));
   }, [cityQuery]);
 
   const openField = (field: Exclude<FieldKey, null>) => {
@@ -288,7 +288,7 @@ export default function CatalogSearchBar({
             <div className="flex min-h-[2.5rem] items-center justify-between gap-3">
               <div className="flex items-center gap-2 self-center">
                 <Users size={14} className={activeField === 'activity' ? 'text-blue-600' : 'text-slate-500'} />
-                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Activity</span>
+          <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Активность</span>
               </div>
               <p className="truncate text-right text-sm font-semibold leading-none text-slate-900">{activityLabel(activity)}</p>
             </div>
@@ -310,7 +310,7 @@ export default function CatalogSearchBar({
             <div className="flex min-h-[2.5rem] items-center justify-between gap-3">
               <div className="flex items-center gap-2 self-center">
                 <MapPin size={14} className={activeField === 'where' ? 'text-blue-600' : 'text-slate-500'} />
-                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Where</span>
+                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Город</span>
               </div>
               <p className="truncate text-right text-sm font-semibold leading-none text-slate-900">{city}</p>
             </div>
@@ -332,7 +332,7 @@ export default function CatalogSearchBar({
             <div className="flex min-h-[2.5rem] items-center justify-between gap-3">
               <div className="flex items-center gap-2 self-center">
                 <Calendar size={14} className={activeField === 'when' ? 'text-blue-600' : 'text-slate-500'} />
-                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">When</span>
+                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Когда</span>
               </div>
               <p className="truncate text-right text-sm font-semibold leading-none text-slate-900">{formatDateLabel(date)}</p>
             </div>
@@ -354,10 +354,10 @@ export default function CatalogSearchBar({
             <div className="flex min-h-[2.5rem] items-center justify-between gap-3">
               <div className="flex items-center gap-2 self-center">
                 <Users size={14} className={activeField === 'who' ? 'text-blue-600' : 'text-slate-500'} />
-                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Who</span>
+                <span className="text-[10px] font-bold uppercase leading-none tracking-[0.2em] text-slate-400">Кто</span>
               </div>
               <p className="truncate text-right text-sm font-semibold leading-none text-slate-900">
-                {guestsTotal} {guestsTotal === 1 ? 'person' : 'people'}
+                {guestsTotal} {guestsTotal === 1 ? 'человек' : 'человека'}
               </p>
             </div>
           </button>
@@ -369,21 +369,21 @@ export default function CatalogSearchBar({
         <div className="fixed inset-0 z-[90] sm:hidden">
           <button
             type="button"
-            aria-label="Close search sheet"
+            aria-label="Закрыть поиск"
             onClick={() => onFieldChange?.(null)}
             className="absolute inset-0 bg-slate-950/35 backdrop-blur-[2px]"
           />
           <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-2xl shadow-slate-950/15">
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-blue-600">Search intent</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-blue-600">Параметры поиска</p>
                 <h2 className="mt-1 text-base font-bold text-slate-900">{fieldTitle(activeField)}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => onFieldChange?.(null)}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500"
-                aria-label="Close search sheet"
+                aria-label="Закрыть поиск"
               >
                 <X size={16} />
               </button>
@@ -416,7 +416,7 @@ export default function CatalogSearchBar({
                       ref={cityInputRef}
                       value={cityQuery}
                       onChange={(event) => setCityQuery(event.target.value)}
-                      placeholder="Search city"
+                      placeholder="Поиск города"
                       className="w-full border-none bg-transparent text-[16px] font-semibold leading-6 text-slate-900 outline-none"
                     />
                   </div>
@@ -440,7 +440,7 @@ export default function CatalogSearchBar({
                     ))}
                     {filteredCities.length === 0 && (
                       <div className="rounded-3xl border border-dashed border-slate-200 bg-white px-4 py-4 text-sm text-slate-500">
-                        No suggestions
+                        Нет подсказок
                       </div>
                     )}
                   </div>
@@ -451,9 +451,9 @@ export default function CatalogSearchBar({
                 <div className="grid gap-4">
                   <div className="flex flex-wrap gap-2">
                     {[
-                      { label: 'Today', value: todayIso() },
-                      { label: 'Tomorrow', value: todayIso(1) },
-                      { label: 'In 3 days', value: todayIso(3) },
+                      { label: 'Сегодня', value: todayIso() },
+                      { label: 'Завтра', value: todayIso(1) },
+                      { label: 'Через 3 дня', value: todayIso(3) },
                     ].map((item) => (
                     <button
                         key={item.label}
@@ -494,8 +494,8 @@ export default function CatalogSearchBar({
                   <div className="rounded-3xl border border-slate-200 bg-white px-4 py-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">Adults</p>
-                        <p className="text-xs text-slate-500">Age 13+</p>
+                        <p className="text-sm font-semibold text-slate-900">Взрослые</p>
+                        <p className="text-xs text-slate-500">От 13 лет</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
@@ -520,8 +520,8 @@ export default function CatalogSearchBar({
                   <div className="rounded-3xl border border-slate-200 bg-white px-4 py-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">Kids</p>
-                        <p className="text-xs text-slate-500">Age 2-12</p>
+                        <p className="text-sm font-semibold text-slate-900">Дети</p>
+                        <p className="text-xs text-slate-500">От 2 до 12 лет</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <button
@@ -556,7 +556,7 @@ export default function CatalogSearchBar({
                       onClick={nextField}
                       className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white"
                     >
-                      <span>Next</span>
+                      <span>Далее</span>
                       <ChevronRight size={16} />
                     </button>
                   </>
@@ -569,14 +569,14 @@ export default function CatalogSearchBar({
                       onClick={clearAll}
                       className="text-sm font-semibold text-slate-500"
                     >
-                      Clear all
+                      Сбросить
                     </button>
                     <button
                       type="button"
                       onClick={nextField}
                       className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white"
                     >
-                      <span>Next</span>
+                      <span>Далее</span>
                       <ChevronRight size={16} />
                     </button>
                   </>
@@ -589,21 +589,21 @@ export default function CatalogSearchBar({
                       onClick={() => onFieldChange?.('who')}
                       className="text-sm font-semibold text-slate-500"
                     >
-                      Skip
+                      Пропустить
                     </button>
                     <button
                       type="button"
                       onClick={() => setDate('')}
                       className="text-sm font-semibold text-slate-500"
                     >
-                      Clear
+                      Очистить
                     </button>
                     <button
                       type="button"
                       onClick={nextField}
                       className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white"
                     >
-                      <span>Next</span>
+                      <span>Далее</span>
                       <ChevronRight size={16} />
                     </button>
                   </>
@@ -616,7 +616,7 @@ export default function CatalogSearchBar({
                       onClick={clearAll}
                       className="text-sm font-semibold text-slate-500"
                     >
-                      Clear all
+                      Сбросить
                     </button>
                     <button
                       type="button"
@@ -624,7 +624,7 @@ export default function CatalogSearchBar({
                       className="inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white"
                     >
                       <Search size={16} />
-                      <span>Search</span>
+                      <span>Поиск</span>
                     </button>
                   </>
                 )}

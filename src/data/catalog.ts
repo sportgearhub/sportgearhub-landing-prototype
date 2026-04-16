@@ -17,8 +17,8 @@ export const catalogTaxonomy: CatalogTaxonomyActivity[] = activityTaxonomy;
 
 const summerWaterActivities: CatalogActivity = {
   id: 'water-activities',
-  name: 'Water Activities',
-  description: 'Paddle, row, sail, and explore lakes, rivers, and coastlines.',
+  name: 'Водные активности',
+  description: 'Гребите, плавайте на лодках и досках, ходите под парусом и исследуйте озёра, реки и побережья.',
   inventoryTypes: [
     {
       id: 'core-equipment',
@@ -33,7 +33,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'sup-106-standard',
               name: 'SUP 10\'6" Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Aqua Marina',
@@ -47,7 +47,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'sup-116-comfort',
               name: 'SUP 11\'6" Comfort',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Red Paddle',
@@ -61,7 +61,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'sup-150-pro',
               name: 'Tandem SUP 15\' Pro',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'XL',
               comfortClass: 'Pro',
               brand: 'Starboard',
@@ -82,7 +82,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'paddle-standard',
               name: 'SUP Paddle Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Aqua Marina',
@@ -95,7 +95,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'paddle-adjustable',
               name: 'SUP Paddle Adjustable',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Red Paddle',
@@ -115,7 +115,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'kayak-1p-standard',
               name: 'Kayak 1-person inflatable',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Sevylor',
@@ -129,7 +129,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'kayak-2p-comfort',
               name: 'Kayak 2-person inflatable',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Advanced Elements',
@@ -143,7 +143,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'kayak-2p-pro',
               name: 'Sea Kayak 2-person touring',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'XL',
               comfortClass: 'Pro',
               brand: 'Hobie',
@@ -164,7 +164,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'raft-4p-standard',
               name: 'River Raft 4-person',
-              capacity: '4-person',
+              capacity: '4 человека',
               size: 'XL',
               comfortClass: 'Standard',
               brand: 'NRS',
@@ -178,7 +178,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'raft-6p-comfort',
               name: 'Touring Raft 6-person',
-              capacity: '6-person',
+              capacity: '6 человек',
               size: 'XL',
               comfortClass: 'Comfort',
               brand: 'Prijon',
@@ -192,7 +192,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'raft-8p-pro',
               name: 'Expedition Raft 8-person',
-              capacity: '8-person',
+              capacity: '8 человек',
               size: 'XL',
               comfortClass: 'Pro',
               brand: 'AIRE',
@@ -213,7 +213,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'leash-standard',
               name: 'SUP Leash Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'NSP',
@@ -226,7 +226,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'leash-coiled',
               name: 'SUP Leash Coiled',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Starboard',
@@ -253,7 +253,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'life-jacket-adult-s-m',
               name: 'Life Jacket Adult S/M',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'Decathlon',
@@ -266,7 +266,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'life-jacket-adult-l-xl',
               name: 'Life Jacket Adult L/XL',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'XL',
               comfortClass: 'Comfort',
               brand: 'Mustang Survival',
@@ -279,7 +279,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'life-jacket-kids',
               name: 'Kids Life Jacket',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'XS',
               comfortClass: 'Standard',
               brand: 'Lalizas',
@@ -299,7 +299,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'wetsuit-shorty-3mm',
               name: 'Wetsuit Shorty 3mm',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'O\'Neill',
@@ -312,7 +312,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'wetsuit-full-5mm',
               name: 'Wetsuit Full 5mm',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Rip Curl',
@@ -325,7 +325,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'wetsuit-thermal-7mm',
               name: 'Thermal Wetsuit 7mm',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'XL',
               comfortClass: 'Pro',
               brand: 'Billabong',
@@ -352,7 +352,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'dry-bag-10l',
               name: 'Dry Bag 10L',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'Ortlieb',
@@ -365,7 +365,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'dry-bag-20l',
               name: 'Dry Bag 20L',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Sea to Summit',
@@ -378,7 +378,7 @@ const summerWaterActivities: CatalogActivity = {
             {
               id: 'dry-bag-40l',
               name: 'Dry Bag 40L',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'L',
               comfortClass: 'Pro',
               brand: 'NRS',
@@ -397,8 +397,8 @@ const summerWaterActivities: CatalogActivity = {
 
 const winterMountainActivities: CatalogActivity = {
   id: 'mountain-activities',
-  name: 'Mountain Activities',
-  description: 'Cold-weather rentals for alpine, backcountry, and snow-play trips.',
+  name: 'Горные активности',
+  description: 'Аренда снаряжения для холодной погоды: альпийские склоны, бэккантри и зимние развлечения.',
   inventoryTypes: [
     {
       id: 'core-equipment',
@@ -413,7 +413,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'ski-carving-standard',
               name: 'Carving Ski Set',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Rossignol',
@@ -426,7 +426,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'ski-all-mountain-comfort',
               name: 'All-Mountain Ski Set',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Atomic',
@@ -439,7 +439,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'ski-kids-pro',
               name: 'Kids Ski Set 120cm',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Pro',
               brand: 'Head',
@@ -459,7 +459,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'snowboard-all-mountain',
               name: 'All-Mountain Snowboard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Burton',
@@ -472,7 +472,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'snowboard-park',
               name: 'Park Snowboard 155cm',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Capita',
@@ -485,7 +485,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'snowboard-freeride-pro',
               name: 'Freeride Board Pro',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'XL',
               comfortClass: 'Pro',
               brand: 'Jones',
@@ -512,7 +512,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'helmet-adult-s',
               name: 'Helmet Adult S',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'Giro',
@@ -525,7 +525,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'helmet-adult-m',
               name: 'Helmet Adult M',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Smith',
@@ -538,7 +538,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'helmet-kids',
               name: 'Kids Helmet',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'XS',
               comfortClass: 'Standard',
               brand: 'POC',
@@ -565,7 +565,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'boot-bag-standard',
               name: 'Boot Bag Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Dakine',
@@ -578,7 +578,7 @@ const winterMountainActivities: CatalogActivity = {
             {
               id: 'wax-kit-pro',
               name: 'Wax Kit Pro',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Pro',
               brand: 'Swix',
@@ -597,8 +597,8 @@ const winterMountainActivities: CatalogActivity = {
 
 const cyclingActivities: CatalogActivity = {
   id: 'cycling',
-  name: 'Cycling',
-  description: 'Urban and touring bikes with modular accessories.',
+  name: 'Велоспорт',
+  description: 'Городские и туристические велосипеды с модульными аксессуарами.',
   inventoryTypes: [
     {
       id: 'core-equipment',
@@ -613,7 +613,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'mountain-bike-trail',
               name: 'Mountain Bike Trail M',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Trek',
@@ -626,7 +626,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'mountain-bike-enduro',
               name: 'Mountain Bike Enduro L',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Pro',
               brand: 'Specialized',
@@ -646,7 +646,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'road-bike-race',
               name: 'Road Bike Race M',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Cannondale',
@@ -659,7 +659,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'road-bike-endurance',
               name: 'Road Bike Endurance L',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'BMC',
@@ -679,7 +679,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'city-bike-standard',
               name: 'City Bike 7-Speed',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Trek',
@@ -692,7 +692,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'city-bike-comfort',
               name: 'City Cruiser Comfort',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Gazelle',
@@ -705,7 +705,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'city-bike-kids',
               name: 'Kids City Bike 24"',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'Cube',
@@ -725,7 +725,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'ebike-urban-pro',
               name: 'E-Bike Urban Pro',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Pro',
               brand: 'Cube',
@@ -738,7 +738,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'ebike-touring-comfort',
               name: 'Touring E-Bike',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Riese & Muller',
@@ -758,7 +758,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'ebike-urban-pro',
               name: 'E-Bike Urban Pro',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Pro',
               brand: 'Cube',
@@ -771,7 +771,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'ebike-touring-comfort',
               name: 'Touring E-Bike',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Riese & Muller',
@@ -798,7 +798,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'bike-lock-standard',
               name: 'Bike Lock Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Abus',
@@ -811,7 +811,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'bike-lock-heavy-duty',
               name: 'Bike Lock Heavy Duty',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Pro',
               brand: 'Kryptonite',
@@ -831,7 +831,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'bike-pump-hand',
               name: 'Bike Pump Hand',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'Lezyne',
@@ -844,7 +844,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'bike-pump-floor',
               name: 'Bike Pump Floor',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Topeak',
@@ -864,7 +864,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'phone-holder-standard',
               name: 'Phone Holder Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'SP Connect',
@@ -877,7 +877,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'phone-holder-waterproof',
               name: 'Phone Holder Waterproof',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Quad Lock',
@@ -897,7 +897,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'pannier-set',
               name: 'Pannier Set 2x20L',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Ortlieb',
@@ -917,7 +917,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'child-seat-standard',
               name: 'Child Seat Standard',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'One size',
               comfortClass: 'Standard',
               brand: 'Thule',
@@ -937,7 +937,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'protection-set-adult',
               name: 'Protection Set Adult',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Comfort',
               brand: 'Fox',
@@ -950,7 +950,7 @@ const cyclingActivities: CatalogActivity = {
             {
               id: 'knee-pads',
               name: 'Knee Pads',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Standard',
               brand: 'G-Form',
@@ -969,8 +969,8 @@ const cyclingActivities: CatalogActivity = {
 
 const campingActivities: CatalogActivity = {
   id: 'camping',
-  name: 'Camping',
-  description: 'Shelter, sleep, and camp kitchen rentals for longer stays outdoors.',
+  name: 'Кемпинг',
+  description: 'Аренда палаток, спальных систем и кухонного снаряжения для длительного отдыха на природе.',
   inventoryTypes: [
     {
       id: 'core-equipment',
@@ -985,7 +985,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'tent-2p',
               name: '2-Person Dome Tent',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'MSR',
@@ -998,7 +998,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'tent-4p',
               name: '4-Person Family Tent',
-              capacity: '4-person',
+              capacity: '4 человека',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Coleman',
@@ -1018,7 +1018,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'sleeping-bag-10',
               name: 'Sleeping Bag -10C',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Deuter',
@@ -1031,7 +1031,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'sleeping-bag-0',
               name: 'Sleeping Bag 0C Comfort',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'L',
               comfortClass: 'Comfort',
               brand: 'Marmot',
@@ -1058,7 +1058,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'ground-sheet-small',
               name: 'Ground Sheet Small',
-              capacity: '2-person',
+              capacity: '2 человека',
               size: 'M',
               comfortClass: 'Standard',
               brand: 'Sea to Summit',
@@ -1071,7 +1071,7 @@ const campingActivities: CatalogActivity = {
             {
               id: 'camp-pillow',
               name: 'Inflatable Camp Pillow',
-              capacity: '1-person',
+              capacity: '1 человек',
               size: 'S',
               comfortClass: 'Comfort',
               brand: 'Therm-a-Rest',
@@ -1091,8 +1091,8 @@ const campingActivities: CatalogActivity = {
 export const catalogSeasons: CatalogSeason[] = [
   {
     id: 'summer',
-    name: 'Summer',
-    label: 'Water activities, cycling, and camping',
+    name: 'Лето',
+    label: 'Водные активности, велоспорт и кемпинг',
     image: 'https://images.pexels.com/photos/1618200/pexels-photo-1618200.jpeg?auto=compress&cs=tinysrgb&w=1200',
     color: '#F97316',
     activityIds: ['water-activities', 'cycling', 'camping'],
@@ -1104,8 +1104,8 @@ export const catalogSeasons: CatalogSeason[] = [
   },
   {
     id: 'spring',
-    name: 'Spring',
-    label: 'Cycling, camping, and light outdoor trips',
+    name: 'Весна',
+    label: 'Велоспорт, кемпинг и лёгкие выезды на природу',
     image: 'https://images.pexels.com/photos/1687845/pexels-photo-1687845.jpeg?auto=compress&cs=tinysrgb&w=1200',
     color: '#16A34A',
     activityIds: ['cycling', 'camping'],
@@ -1117,8 +1117,8 @@ export const catalogSeasons: CatalogSeason[] = [
   },
   {
     id: 'winter',
-    name: 'Winter',
-    label: 'Mountain activities and cold-weather gear',
+    name: 'Зима',
+    label: 'Горные активности и снаряжение для холодной погоды',
     image: 'https://images.pexels.com/photos/848618/pexels-photo-848618.jpeg?auto=compress&cs=tinysrgb&w=1200',
     color: '#2563EB',
     activityIds: ['mountain-activities'],
@@ -1130,8 +1130,8 @@ export const catalogSeasons: CatalogSeason[] = [
   },
   {
     id: 'autumn',
-    name: 'Autumn',
-    label: 'Camping, cycling, and shoulder-season water trips',
+    name: 'Осень',
+    label: 'Кемпинг, велоспорт и водные активности в межсезонье',
     image: 'https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=1200',
     color: '#D97706',
     activityIds: ['camping', 'cycling', 'water-activities'],

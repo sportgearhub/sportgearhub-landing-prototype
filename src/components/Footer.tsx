@@ -1,5 +1,6 @@
 import { Zap, MapPin, Phone, Mail } from 'lucide-react';
 import { navigate } from '../router';
+import { translateSeasonName } from '../lib/i18n';
 
 type FooterProps = {
   mobileHidden?: boolean;
@@ -18,45 +19,44 @@ export default function Footer({ mobileHidden = false }: FooterProps) {
               <span className="font-bold text-white">Sportgearhub</span>
             </button>
             <p className="text-sm leading-relaxed">
-              Rent sports equipment near you. Book in minutes, pick up nearby.
+              Аренда спортивного снаряжения рядом с вами. Бронирование за минуты, выдача в удобной точке.
               <br/>
-              IP Иванов И.И.,
+              ИП Айгиз Искужин,
               <br/>
-              ОГРНИП 123456789012345,
+              ОГРНИП 123456789012345
               <br/>
-              ИНН 123456789012,
+              ИНН 123456789012
               <br/>
-              ул. Примерная, д. 1, г. Уфа, Россия
-
+              Респ. Башкортостан, г. Уфа
             </p>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">Seasons</h4>
+            <h4 className="text-white font-semibold text-sm mb-3">Сезоны</h4>
             <ul className="space-y-2 text-sm">
               {['spring', 'summer', 'autumn', 'winter'].map((s) => (
                 <li key={s}>
-                  <button onClick={() => navigate(s)} className="hover:text-white transition-colors capitalize">{s}</button>
+                  <button onClick={() => navigate(s)} className="hover:text-white transition-colors">{translateSeasonName(s)}</button>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold text-sm mb-3">Equipment</h4>
+            <h4 className="text-white font-semibold text-sm mb-3">Инвентарь</h4>
             <ul className="space-y-2 text-sm">
-              {['Bikes', 'SUP Boards', 'Kayaks', 'Skis', 'Camping'].map((c) => (
+              {['Велосипеды', 'SUP-сапы', 'Каяки', 'Лыжи', 'Кемпинг'].map((c) => (
                 <li key={c}><span className="hover:text-white transition-colors cursor-pointer">{c}</span></li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Contacts</h4>
+            <h4 className="text-white font-semibold mb-4">Контакты</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-blue-500 flex-shrink-0" />
-                Ufa, Russia
+                Уфа, Россия
               </li>
               <li className="flex items-center gap-2">
                 <a href="tel:+79279383562">
@@ -75,16 +75,16 @@ export default function Footer({ mobileHidden = false }: FooterProps) {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <span>&copy; 2026 Sportgearhub. All rights reserved.</span>
+          <span>&copy; 2026 Sportgearhub. Все права защищены.</span>
           <span>
             <img className="px-4 bg-white/60 backdrop-blur-md border border-white/30 shadow-lg rounded-md" src="https://static.tildacdn.com/tild6361-3033-4562-b137-306237303661/_.svg" data-tu-max-width="1200" data-tu-max-height="1200" alt=""></img>
           </span>
           <div className="flex items-center gap-4">
             <a href='https://docs.sportgearhub.ru/docs/legal/privacy_policy'>
-              <span className="cursor-pointer hover:text-white transition-colors">Privacy Policy</span>
+              <span className="cursor-pointer hover:text-white transition-colors">Политика конфиденциальности</span>
             </a>
             <a href='https://docs.sportgearhub.ru/docs/legal/terms_of_use'>
-              <span className="cursor-pointer hover:text-white transition-colors">Terms of Service</span>
+              <span className="cursor-pointer hover:text-white transition-colors">Условия использования</span>
             </a>
           </div>
         </div>

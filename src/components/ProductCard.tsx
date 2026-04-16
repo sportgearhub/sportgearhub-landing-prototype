@@ -31,7 +31,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         )}
         <div className={`absolute bottom-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-semibold ${product.available ? 'bg-emerald-500 text-white' : 'bg-slate-400 text-white'}`}>
           <div className={`w-1.5 h-1.5 rounded-full bg-white ${product.available ? 'animate-pulse' : ''}`} />
-          {product.available ? 'Available' : 'Unavailable'}
+          {product.available ? 'Доступно' : 'Недоступно'}
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="text-xs text-slate-400">({product.reviewCount})</span>
           <div className="flex items-center gap-0.5 text-slate-400 ml-auto">
             <MapPin size={11} />
-            <span className="text-xs">{product.distance} km</span>
+            <span className="text-xs">{product.distance} км</span>
           </div>
         </div>
 
@@ -55,7 +55,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <span className="text-xs text-slate-400 ml-1">/{product.priceUnit}</span>
           </div>
           <button className="px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 active:scale-95 transition-all">
-            Book now
+            Забронировать
           </button>
         </div>
       </div>

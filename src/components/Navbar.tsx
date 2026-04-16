@@ -41,7 +41,7 @@ export default function Navbar() {
             type="button"
             className={`sm:hidden rounded-lg p-2 transition-colors ${scrolled ? 'text-slate-700 hover:bg-slate-100' : 'text-white hover:bg-white/10'}`}
             onClick={() => setMenuOpen((current) => !current)}
-            aria-label="Toggle navigation"
+            aria-label="Открыть навигацию"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -58,7 +58,7 @@ export default function Navbar() {
             }}
             className="block rounded-xl px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
-            Home
+            Главная
           </button>
         </div>
       )}

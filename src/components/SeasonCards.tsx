@@ -1,6 +1,7 @@
 import { ArrowRight, Sun, Snowflake, Leaf, Flame } from 'lucide-react';
 import { navigate } from '../router';
 import { getCatalogSummaries, getCurrentCatalogSeasonId } from '../data/catalog';
+import { translateSeasonLabel, translateSeasonName } from '../lib/i18n';
 
 const icons = {
   summer: Sun,
@@ -25,9 +26,9 @@ export default function SeasonCards() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">Browse by Season</span>
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">Выбор по сезону</span>
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">
-            What season are you planning for?
+            К какому сезону вы готовитесь?
           </h2>
         </div>
 
@@ -56,23 +57,23 @@ export default function SeasonCards() {
                     <div className="flex flex-col items-end gap-2">
                       {isCurrent && (
                         <span className="rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-sm">
-                          Current season
+                          Текущий сезон
                         </span>
                       )}
                       <span className="text-white/80 text-xs font-medium bg-white/10 backdrop-blur-sm rounded-full px-2.5 py-1">
-                        {season.skuCount}+ items
+                        {season.skuCount}+ позиций
                       </span>
                     </div>
                   </div>
                   <div>
-                    <h3 className="text-white font-bold text-xl">{season.name}</h3>
-                    <p className="text-white/80 text-sm mt-0.5">{season.label}</p>
+                    <h3 className="text-white font-bold text-xl">{translateSeasonName(season.name)}</h3>
+                    <p className="text-white/80 text-sm mt-0.5">{translateSeasonLabel(season.id)}</p>
                     <div className="flex items-center gap-4 mt-3 text-white/90 text-sm font-semibold">
-                      <span>{season.activityCount} activities</span>
-                      <span>{season.subcategoryCount} subcategories</span>
+                      <span>{season.activityCount} активностей</span>
+                      <span>{season.subcategoryCount} подкатегорий</span>
                     </div>
                     <div className="flex items-center gap-1.5 mt-2 text-white/90 text-sm font-semibold">
-                      <span>Explore</span>
+                      <span>Открыть</span>
                       <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>

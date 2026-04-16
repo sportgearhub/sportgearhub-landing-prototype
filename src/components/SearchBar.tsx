@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Calendar, Check, MapPin, Search, X } from 'lucide-react';
 import { getCurrentCatalogSeasonId } from '../data/catalog';
 import { navigate } from '../router';
+import { translateCity } from '../lib/i18n';
 
 type SearchBarProps = {
   defaultCity?: string;
@@ -42,52 +43,52 @@ type Option = {
 };
 
 const cityOptions: Option[] = [
-  { id: 'berlin', label: 'Berlin', description: 'Central pickup points' },
-  { id: 'hamburg', label: 'Hamburg', description: 'Water and city gear' },
-  { id: 'munich', label: 'Munich', description: 'Alpine access' },
+  { id: 'berlin', label: 'Берлин', description: 'Центральные точки выдачи' },
+  { id: 'hamburg', label: 'Гамбург', description: 'Водный и городской инвентарь' },
+  { id: 'munich', label: 'Мюнхен', description: 'Доступ к Альпам' },
 ];
 
 const activityOptions: ActivityOption[] = [
-  { id: 'camping', label: 'Camping', description: 'Shelter, sleep, outdoor living', icon: '⛺' },
-  { id: 'cycling', label: 'Cycling', description: 'City, touring, e-bikes', icon: '🚲' },
-  { id: 'water-activities', label: 'Water Sports', description: 'SUP, kayaks, rafting', icon: '🌊' },
-  { id: 'mountain-activities', label: 'Hiking', description: 'Mountain and trail gear', icon: '⛰️' },
+  { id: 'camping', label: 'Кемпинг', description: 'Укрытие, сон и отдых на природе', icon: '⛺' },
+  { id: 'cycling', label: 'Велоспорт', description: 'Город, туринг и электровелы', icon: '🚲' },
+  { id: 'water-activities', label: 'Водные активности', description: 'SUP, каяки и рафтинг', icon: '🌊' },
+  { id: 'mountain-activities', label: 'Горные активности', description: 'Горное и трекинговое снаряжение', icon: '⛰️' },
 ];
 
 const seasonOptions: Option[] = [
-  { id: 'spring', label: 'Spring', description: 'Light layers and active gear' },
-  { id: 'summer', label: 'Summer', description: 'Water and travel gear' },
-  { id: 'autumn', label: 'Autumn', description: 'Camping and trail gear' },
-  { id: 'winter', label: 'Winter', description: 'Mountain and snow gear' },
+  { id: 'spring', label: 'Весна', description: 'Лёгкие слои и активное снаряжение' },
+  { id: 'summer', label: 'Лето', description: 'Водный и дорожный инвентарь' },
+  { id: 'autumn', label: 'Осень', description: 'Кемпинг и треккинг' },
+  { id: 'winter', label: 'Зима', description: 'Горное и снежное снаряжение' },
 ];
 
 const peopleOptions: Option[] = [
-  { id: '1', label: '1', description: 'Solo' },
-  { id: '2', label: '2', description: 'Pair' },
-  { id: '3-4', label: '3-4', description: 'Small group' },
-  { id: '5+', label: '5+', description: 'Big group' },
+  { id: '1', label: '1', description: 'Один человек' },
+  { id: '2', label: '2', description: 'Пара' },
+  { id: '3-4', label: '3-4', description: 'Небольшая группа' },
+  { id: '5+', label: '5+', description: 'Большая группа' },
 ];
 
 const filterOptionsByActivity: Record<string, Option[]> = {
   camping: [
-    { id: 'tents', label: 'Tents' },
-    { id: 'sleeping-bags', label: 'Sleeping Bags' },
-    { id: 'accessories', label: 'Accessories' },
+    { id: 'tents', label: 'Палатки' },
+    { id: 'sleeping-bags', label: 'Спальные мешки' },
+    { id: 'accessories', label: 'Аксессуары' },
   ],
   cycling: [
-    { id: 'city-bikes', label: 'City Bikes' },
-    { id: 'ebikes', label: 'E-bikes' },
-    { id: 'cycling-helmets', label: 'Helmets' },
+    { id: 'city-bikes', label: 'Городские велосипеды' },
+    { id: 'ebikes', label: 'Электровелосипеды' },
+    { id: 'cycling-helmets', label: 'Шлемы' },
   ],
   'water-activities': [
     { id: 'paddleboards', label: 'SUP' },
-    { id: 'kayaks', label: 'Kayaks' },
-    { id: 'life-jackets', label: 'Safety Gear' },
+    { id: 'kayaks', label: 'Каяки' },
+    { id: 'life-jackets', label: 'Безопасность' },
   ],
   'mountain-activities': [
-    { id: 'skis', label: 'Skis' },
-    { id: 'snowboards', label: 'Snowboards' },
-    { id: 'boots', label: 'Boots' },
+    { id: 'skis', label: 'Лыжи' },
+    { id: 'snowboards', label: 'Сноуборды' },
+    { id: 'boots', label: 'Ботинки' },
   ],
 };
 
@@ -100,8 +101,8 @@ function titleCase(value: string) {
 }
 
 function peopleLabel(value: string) {
-  if (value === '1') return '1 person';
-  return `${value} people`;
+  if (value === '1') return '1 человек';
+  return `${value} человек`;
 }
 
 function capacityFromPeople(people: string) {
@@ -135,15 +136,15 @@ function buildCatalogUrl(state: SearchState) {
 function stepTitle(step: StepKey) {
   switch (step) {
     case 'city':
-      return 'Choose city';
+      return 'Выберите город';
     case 'activity':
-      return 'Choose activity';
+      return 'Выберите активность';
     case 'season':
-      return 'Choose season';
+      return 'Выберите сезон';
     case 'people':
-      return 'Group size';
+      return 'Размер группы';
     case 'filters':
-      return 'Optional filters';
+      return 'Дополнительные фильтры';
   }
 }
 
@@ -233,7 +234,7 @@ export default function SearchBar({
   const currentFilters = filterOptionsByActivity[state.activity] ?? [];
 
   const summary = useMemo(
-    () => `${titleCase(state.city)} · ${activityLabel(state.activity)} · ${seasonLabel(state.season)} · ${peopleLabel(state.people)}`,
+    () => `${translateCity(titleCase(state.city))} · ${activityLabel(state.activity)} · ${seasonLabel(state.season)} · ${peopleLabel(state.people)}`,
     [state.city, state.activity, state.season, state.people]
   );
 
@@ -366,13 +367,13 @@ export default function SearchBar({
         </div>
 
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Capacity</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Вместимость</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {[
-              { id: '1-person', label: '1P' },
-              { id: '2-person', label: '2P' },
-              { id: '4-person', label: '4P' },
-              { id: '4-person,6-person,8-person', label: 'Group' },
+              { id: '1-person', label: '1 чел.' },
+              { id: '2-person', label: '2 чел.' },
+              { id: '4-person', label: '4 чел.' },
+              { id: '4-person,6-person,8-person', label: 'Группа' },
             ].map((option) => (
               <StepCard
                 key={option.id}
@@ -385,7 +386,7 @@ export default function SearchBar({
         </div>
 
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Size</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Размер</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {['S', 'M', 'L'].map((value) => (
               <StepCard
@@ -399,17 +400,21 @@ export default function SearchBar({
         </div>
 
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Comfort class</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Класс комфорта</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {['Standard', 'Comfort', 'Pro'].map((value) => (
+            {[
+              { value: 'Standard', label: 'Стандарт' },
+              { value: 'Comfort', label: 'Комфорт' },
+              { value: 'Pro', label: 'Профи' },
+            ].map((option) => (
               <StepCard
-                key={value}
-                label={value}
-                active={state.comfortClass === value}
+                key={option.value}
+                label={option.label}
+                active={state.comfortClass === option.value}
                 onClick={() =>
                   setState((current) => ({
                     ...current,
-                    comfortClass: current.comfortClass === value ? '' : value,
+                    comfortClass: current.comfortClass === option.value ? '' : option.value,
                   }))
                 }
               />
@@ -431,12 +436,12 @@ export default function SearchBar({
             <Search size={16} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Search rental intent</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Поиск аренды</div>
             <div className="mt-0.5 truncate text-sm font-semibold text-slate-900 sm:text-base">{summary}</div>
           </div>
           <div className="hidden items-center gap-2 rounded-full bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 sm:flex">
             <MapPin size={13} className="text-blue-600" />
-            <span>{titleCase(state.city)}</span>
+            <span>{translateCity(titleCase(state.city))}</span>
           </div>
           <div className="hidden items-center gap-2 rounded-full bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 md:flex">
             <Calendar size={13} className="text-blue-600" />
@@ -458,18 +463,18 @@ export default function SearchBar({
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300"
                 >
                   <ArrowLeft size={14} />
-                  Back
+                  Назад
                 </button>
 
                 <div className="text-center">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Booking assistant</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Помощник бронирования</p>
                   <h2 className="mt-1 text-base font-bold text-slate-900 sm:text-lg">{stepTitle(step)}</h2>
                 </div>
 
                 <button
                   onClick={closeModal}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:text-slate-900"
-                  aria-label="Close search"
+                  aria-label="Закрыть поиск"
                 >
                   <X size={18} />
                 </button>
@@ -477,7 +482,7 @@ export default function SearchBar({
 
               <div className="border-b border-slate-100 px-4 py-3 sm:px-6">
                 <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{titleCase(state.city)}</span>
+                  <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{translateCity(titleCase(state.city))}</span>
                   <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{activityLabel(state.activity)}</span>
                   <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{seasonLabel(state.season)}</span>
                   <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{peopleLabel(state.people)}</span>
@@ -489,7 +494,7 @@ export default function SearchBar({
                   <div className="mb-5 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-blue-600">
-                        Step {step === 'city' ? 1 : step === 'activity' ? 2 : step === 'season' ? 3 : step === 'people' ? 4 : 5} of 5
+                        Шаг {step === 'city' ? 1 : step === 'activity' ? 2 : step === 'season' ? 3 : step === 'people' ? 4 : 5} из 5
                       </p>
                       <h3 className="mt-2 text-xl font-bold text-slate-900">{stepTitle(step)}</h3>
                     </div>
@@ -500,7 +505,7 @@ export default function SearchBar({
                       }}
                       className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
                     >
-                      {step === 'filters' ? 'Search' : 'Next'}
+                      {step === 'filters' ? 'Искать' : 'Далее'}
                       <ArrowRight size={14} />
                     </button>
                   </div>
@@ -522,7 +527,7 @@ export default function SearchBar({
                       }}
                       className="text-sm font-semibold text-slate-500 hover:text-slate-900"
                     >
-                      Skip step
+                      Пропустить шаг
                     </button>
 
                     {step === 'filters' && (
@@ -530,7 +535,7 @@ export default function SearchBar({
                         onClick={submit}
                         className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white"
                       >
-                        Find gear
+                        Найти снаряжение
                         <ArrowRight size={14} />
                       </button>
                     )}

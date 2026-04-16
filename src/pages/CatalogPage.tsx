@@ -6,6 +6,13 @@ import { navigate } from '../router';
 import { getActivity, getSeason } from '../data/catalog';
 import { buildPacks } from '../data/catalogPacks';
 import { createBooking, listCatalogProducts } from '../api/prototypeApi';
+import {
+  translateActivityName,
+  translateInventoryGroupName,
+  translateInventoryTypeName,
+  translateSeasonName,
+  translateSubcategoryName,
+} from '../lib/i18n';
 import type {
   CanonicalProduct,
   CanonicalProductGroup,
@@ -67,6 +74,13 @@ function packGroupQuery(targetGroup: Pack['targetGroup']) {
   if (targetGroup === 'Solo') return 'solo';
   if (targetGroup === 'Couple') return 'couple';
   return 'group';
+}
+
+function packTargetGroupLabel(targetGroup: Pack['targetGroup']) {
+  if (targetGroup === 'Solo') return 'Один';
+  if (targetGroup === 'Couple') return 'Пара';
+  if (targetGroup === 'Family') return 'Семья';
+  return 'Группа';
 }
 
 function matchesTypeFilter(product: CanonicalProduct, filter: string) {
@@ -178,7 +192,7 @@ function ModalShell({
       <div className="absolute inset-0 flex flex-col overflow-hidden bg-white sm:inset-x-auto sm:inset-y-auto sm:left-1/2 sm:top-1/2 sm:max-h-[90vh] sm:w-[760px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[28px] sm:border sm:border-slate-200 sm:shadow-2xl">
         <div className={`flex items-center justify-between border-b border-slate-100 px-4 py-4 sm:px-5 sm:py-3 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${visible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}`}>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Quick view</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Быстрый просмотр</p>
             <h3 className="mt-1 text-base font-bold text-slate-900">{title}</h3>
           </div>
           <button
@@ -215,13 +229,13 @@ function PackCard({
           <div>
             <div className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-widest text-slate-600">
               <Users size={10} />
-              {pack.targetGroup}
+              {packTargetGroupLabel(pack.targetGroup)}
             </div>
             <h3 className="mt-1.5 truncate text-[10px] font-bold leading-tight text-slate-900">{pack.title}</h3>
             <p className="mt-1 h-6 overflow-hidden text-[9px] leading-3 text-slate-500">{pack.summary}</p>
           </div>
           <div className="rounded-xl bg-slate-50 px-2 py-1.5 text-right">
-            <div className="text-[7px] font-bold uppercase tracking-widest text-slate-400">From</div>
+            <div className="text-[7px] font-bold uppercase tracking-widest text-slate-400">От</div>
             <div className="text-[11px] font-bold text-slate-900">€{pack.price}</div>
           </div>
         </div>
@@ -238,7 +252,7 @@ function PackCard({
           onClick={() => navigate(`catalog?season=${season}&activity=${activity}&group=${packGroupQuery(pack.targetGroup)}`)}
           className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-2.5 py-1.5 text-[10px] font-semibold text-white transition-colors hover:bg-slate-800"
         >
-          Book Pack
+          Забронировать набор
           <ArrowRight size={11} />
         </button>
       </div>
@@ -275,10 +289,10 @@ function ProductCard({
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent" />
         <div
           className={`absolute right-2 top-2 h-2 w-2 rounded-full border border-white ${group.availableOffers > 0 ? 'bg-emerald-500' : 'bg-amber-500'}`}
-          aria-label={group.availableOffers > 0 ? 'Available' : 'Limited'}
+          aria-label={group.availableOffers > 0 ? 'Доступно' : 'Ограничено'}
         />
         <div className="absolute bottom-2 right-2 rounded-full bg-white/95 px-1.5 py-0.5 text-[8px] font-semibold text-slate-800 shadow-sm">
-          {group.availableOffers > 0 ? 'Book now' : 'Limited'}
+          {group.availableOffers > 0 ? 'Забронировать' : 'Ограничено'}
         </div>
       </div>
 
@@ -287,7 +301,7 @@ function ProductCard({
           <div className="min-w-0">
             <h3 className="truncate text-[11px] font-semibold leading-tight text-slate-800">{group.name}</h3>
             <p className="mt-0.5 truncate text-[9px] text-slate-500">
-              {group.sectionLabel} · {group.totalOffers} offers
+              {translateInventoryGroupName(group.sectionLabel)} · {group.totalOffers} предложений
             </p>
           </div>
           <div className={`rounded-full px-2 py-0.5 text-[8px] font-semibold ${selected ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-500'}`}>
@@ -297,7 +311,7 @@ function ProductCard({
 
         <div className="mt-1 flex items-center justify-between gap-2">
           <span className="text-[11px] font-bold text-blue-600">
-            from €{group.minPrice}<span className="text-[9px] font-normal text-slate-400">/{priceUnit}</span>
+            от €{group.minPrice}<span className="text-[9px] font-normal text-slate-400">/{priceUnit}</span>
           </span>
           <div className="flex items-center gap-1 text-slate-400">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-2.5 w-2.5 fill-none stroke-current stroke-2">
@@ -395,7 +409,7 @@ export default function CatalogPage({
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        const message = error instanceof Error ? error.message : 'Failed to load catalog';
+        const message = error instanceof Error ? error.message : 'Не удалось загрузить каталог';
         setCatalogError(message);
         setCanonicalProducts([]);
       })
@@ -456,7 +470,7 @@ export default function CatalogPage({
       const refreshed = await listCatalogProducts({ seasonId: season, activityId: resolvedActivityId, offerType });
       setCanonicalProducts(refreshed);
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Booking failed';
+      const message = error instanceof Error ? error.message : 'Не удалось создать бронирование';
       setBookingMessage(message);
     }
   };
@@ -503,9 +517,9 @@ export default function CatalogPage({
         <section className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-end justify-between gap-3 flex-wrap">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-blue-600">Recommended packs</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-blue-600">Рекомендуемые наборы</span>
             </div>
-            <div className="text-xs text-slate-500">{visiblePacks.length} packs</div>
+            <div className="text-xs text-slate-500">{visiblePacks.length} наборов</div>
           </div>
 
           <div className="flex gap-2 overflow-x-auto pb-2">
@@ -520,12 +534,12 @@ export default function CatalogPage({
           <div className="mb-3 flex items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">
-                {offerType === 'rental' ? 'All goods' : offerType === 'experience' ? 'All experiences' : 'All services'}
+                {offerType === 'rental' ? 'Все товары' : offerType === 'experience' ? 'Все активности' : 'Все услуги'}
               </span>
             </div>
-            <div className="text-xs text-slate-500">{visibleGroups.length} products</div>
+            <div className="text-xs text-slate-500">{visibleGroups.length} позиций</div>
           </div>
-          {catalogLoading && <div className="mb-3 text-xs text-slate-500">Loading architecture API...</div>}
+          {catalogLoading && <div className="mb-3 text-xs text-slate-500">Загрузка каталога...</div>}
           {catalogError && <div className="mb-3 text-xs text-rose-600">{catalogError}</div>}
           {bookingMessage && <div className="mb-3 text-xs text-emerald-700">{bookingMessage}</div>}
 
@@ -533,8 +547,8 @@ export default function CatalogPage({
             {visibleSectionGroups.map(({ section, groups }) => (
               <section key={section}>
                 <div className="mb-2 flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-bold text-slate-900">{section}</h3>
-                  <span className="text-xs text-slate-500">{groups.length} products</span>
+                  <h3 className="text-sm font-bold text-slate-900">{translateInventoryGroupName(section)}</h3>
+                  <span className="text-xs text-slate-500">{groups.length} позиций</span>
                 </div>
                 <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(160px,1fr))]">
                   {groups.map((group) => (
@@ -555,7 +569,7 @@ export default function CatalogPage({
 
       <ModalShell
         open={mobileFiltersOpen}
-        title="Filters"
+        title="Фильтры"
         onClose={() => setMobileFiltersOpen(false)}
         footer={
           <div className="flex items-center gap-3">
@@ -563,20 +577,20 @@ export default function CatalogPage({
               onClick={clearFilters}
               className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
             >
-              Clear
+              Сбросить
             </button>
             <button
               onClick={() => setMobileFiltersOpen(false)}
               className="ml-auto inline-flex items-center justify-center rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-slate-800"
             >
-              Apply
+              Применить
             </button>
           </div>
         }
       >
         <div className="space-y-5">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Capacity</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Вместимость</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {['1P', '2P', '4P', 'Group'].map((label, index) => {
                 const map = ['1-person', '2-person', '4-person', 'group'] as const;
@@ -608,7 +622,7 @@ export default function CatalogPage({
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Size</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Размер</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {['S', 'M', 'L'].map((value) => (
                 <FilterChip
@@ -622,14 +636,18 @@ export default function CatalogPage({
           </div>
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Class</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Класс</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              {['Standard', 'Comfort', 'Pro'].map((value) => (
+              {[
+                { value: 'Standard', label: 'Стандарт' },
+                { value: 'Comfort', label: 'Комфорт' },
+                { value: 'Pro', label: 'Профи' },
+              ].map((option) => (
                 <FilterChip
-                  key={value}
-                  label={value}
-                  active={filters.classes.includes(value)}
-                  onClick={() => setFilters((current) => ({ ...current, classes: current.classes.includes(value) ? current.classes.filter((item) => item !== value) : [...current.classes, value] }))}
+                  key={option.value}
+                  label={option.label}
+                  active={filters.classes.includes(option.value)}
+                  onClick={() => setFilters((current) => ({ ...current, classes: current.classes.includes(option.value) ? current.classes.filter((item) => item !== option.value) : [...current.classes, option.value] }))}
                 />
               ))}
             </div>
@@ -637,7 +655,7 @@ export default function CatalogPage({
 
           {typeOptions.length > 0 && (
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Type</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Тип</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {typeOptions.map((option) => (
                   <FilterChip
@@ -652,10 +670,10 @@ export default function CatalogPage({
           )}
 
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Price</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Цена</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {priceOptions.map((value) => {
-                const label = value === 999 ? 'Any' : `€${value}`;
+                const label = value === 999 ? 'Любая' : `€${value}`;
                 return (
                   <FilterChip
                     key={label}
@@ -683,28 +701,28 @@ export default function CatalogPage({
 
             <div className="space-y-4">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Quick details</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-slate-400">Кратко</p>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs text-slate-600">
                   <span className="rounded-full bg-slate-100 px-2.5 py-1">{quickViewSku.sectionLabel}</span>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1">{quickViewSku.totalOffers} offers</span>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-1">{quickViewSku.totalOffers} предложений</span>
                   <span className="rounded-full bg-slate-100 px-2.5 py-1">Avg {quickViewSku.averageRating.toFixed(1)}★</span>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div className="text-sm font-semibold text-slate-900">from €{quickViewSku.minPrice}/{quickViewSku.offers[0]?.priceUnit ?? 'day'}</div>
+                <div className="text-sm font-semibold text-slate-900">от €{quickViewSku.minPrice}/{quickViewSku.offers[0]?.priceUnit ?? 'day'}</div>
                 <div className="mt-1 text-xs text-slate-500">
-                  {quickViewSku.availableOffers > 0 ? 'Ready to book now' : 'Limited availability'}
+                  {quickViewSku.availableOffers > 0 ? 'Готово к бронированию' : 'Ограниченная доступность'}
                 </div>
               </div>
 
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Description</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Описание</p>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{quickViewSku.description}</p>
               </div>
 
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Offers</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-slate-400">Предложения</p>
                 <div className="mt-2 grid gap-2">
                   {quickViewSku.offers.map((offer) => (
                     <div key={offer.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-3">
@@ -725,7 +743,7 @@ export default function CatalogPage({
                               : 'bg-blue-600 text-white hover:bg-blue-700'
                           }`}
                         >
-                          {selectedSkuIds.includes(offer.id) ? 'Added' : 'Add'}
+                          {selectedSkuIds.includes(offer.id) ? 'Добавлено' : 'Добавить'}
                         </button>
                       </div>
                     </div>

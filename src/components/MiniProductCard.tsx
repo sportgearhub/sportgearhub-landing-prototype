@@ -25,13 +25,13 @@ export default function MiniProductCard({ product }: MiniProductCardProps) {
       <div className="px-3 py-2.5">
         <p className="text-xs font-semibold text-slate-800 truncate leading-tight">{product.name}</p>
         <div className="flex items-center justify-between mt-1.5">
-          <span className="text-sm font-bold text-blue-600">
-            from €{product.price}
+            <span className="text-sm font-bold text-blue-600">
+            от €{product.price}
             <span className="text-[10px] font-normal text-slate-400">/{product.priceUnit}</span>
           </span>
           <div className="flex items-center gap-0.5 text-slate-400">
             <MapPin size={10} />
-            <span className="text-[10px]">{product.distance} km</span>
+            <span className="text-[10px]">{product.distance} км</span>
           </div>
         </div>
       </div>

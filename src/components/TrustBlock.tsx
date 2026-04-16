@@ -4,28 +4,28 @@ const signals = [
   {
     icon: ShieldCheck,
     stat: '1,200+',
-    label: 'Verified rental partners',
+    label: 'Проверенных партнёров',
     color: 'text-emerald-600',
     bg: 'bg-emerald-50',
   },
   {
     icon: Zap,
     stat: 'Instant',
-    label: 'Online booking confirmation',
+    label: 'Мгновенное подтверждение брони',
     color: 'text-blue-600',
     bg: 'bg-blue-50',
   },
   {
     icon: Star,
     stat: '4.8/5',
-    label: 'Average partner rating',
+    label: 'Средний рейтинг партнёров',
     color: 'text-amber-500',
     bg: 'bg-amber-50',
   },
   {
     icon: MapPin,
-    stat: '50+ cities',
-    label: 'Pickup points available',
+    stat: '50+ городов',
+    label: 'Города с точками выдачи',
     color: 'text-orange-500',
     bg: 'bg-orange-50',
   },
@@ -55,3 +55,4 @@ export default function TrustBlock() {
     </section>
   );
 }
+
